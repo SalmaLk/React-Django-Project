@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Bell, Check, Clock, SquareArrowOutUpRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -6,8 +6,20 @@ import api from '../services/api';
 
 const NotificationBar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const wrapperRef = useRef(null);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleClickOutside = (e) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
 
   const { data: notificationsData } = useQuery({
     queryKey: ['notifications'],
@@ -42,7 +54,7 @@ const NotificationBar = () => {
   };
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div ref={wrapperRef} style={{ position: 'relative' }}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
         style={{ 
@@ -80,10 +92,6 @@ const NotificationBar = () => {
 
       {isOpen && (
         <>
-          <div 
-            style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 998 }} 
-            onClick={() => setIsOpen(false)}
-          />
           <div style={{ 
             position: 'absolute',
             top: '120%',
@@ -126,7 +134,7 @@ const NotificationBar = () => {
                     cursor: 'pointer'
                   }}
                 >
-                  Mark all as read
+                  Tout marquer comme lu
                 </button>
               )}
             </div>
@@ -135,7 +143,7 @@ const NotificationBar = () => {
               {notifications.length === 0 ? (
                 <div style={{ padding: '3rem 2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
                   <Bell size={40} style={{ opacity: 0.2, marginBottom: '1rem' }} />
-                  <p style={{ fontSize: '0.875rem' }}>No notifications yet</p>
+                  <p style={{ fontSize: '0.875rem' }}>Aucune notification</p>
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -181,10 +189,18 @@ const NotificationBar = () => {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                             <Clock size={12} />
-                            {new Date(notif.cree_le).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                            {(() => {
+                              const d = new Date(notif.cree_le);
+                              const diffMin = Math.floor((Date.now() - d) / 60000);
+                              if (diffMin < 1) return "À l'instant";
+                              if (diffMin < 60) return `Il y a ${diffMin} min`;
+                              const h = Math.floor(diffMin / 60);
+                              if (h < 24) return `Il y a ${h}h`;
+                              return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+                            })()}
                           </span>
                           {!notif.est_lue && (
-                            <span style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: 'bold' }}>New</span>
+                            <span style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: 'bold' }}>Nouveau</span>
                           )}
                         </div>
                       </div>
@@ -195,8 +211,11 @@ const NotificationBar = () => {
             </div>
 
             <div style={{ padding: '0.875rem', textAlign: 'center', borderTop: '1px solid var(--border)', backgroundColor: 'var(--bg-main)' }}>
-               <button style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: '0.8125rem', fontWeight: '500' }}>
-                 View all notifications
+               <button
+                 onClick={() => { setIsOpen(false); navigate('/espace/notifications'); }}
+                 style={{ background: 'none', border: 'none', color: 'var(--primary)', fontSize: '0.8125rem', fontWeight: '600', cursor: 'pointer' }}
+               >
+                 Voir toutes les notifications
                </button>
             </div>
           </div>

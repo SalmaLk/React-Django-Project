@@ -21,7 +21,7 @@ import {
   FileDown
 } from 'lucide-react';
 import useAuthStore from '../store/authStore';
-import api from '../services/api';
+import api, { mediaUrl } from '../services/api';
 
 const Profile = () => {
   const { user, setAuth, token } = useAuthStore();
@@ -302,7 +302,7 @@ const Profile = () => {
                       }}
                     >
                         {user?.profil_etudiant?.photo ? (
-                          <img src={user.profil_etudiant.photo} alt="" style={{width:'100%', height:'100%', objectFit:'cover'}} />
+                          <img src={mediaUrl(user.profil_etudiant.photo)} alt="" style={{width:'100%', height:'100%', objectFit:'cover'}} />
                         ) : (
                           <Camera size={28} />
                         )}
@@ -331,7 +331,7 @@ const Profile = () => {
                               {selectedCV ? 'Nouveau choisi' : 'Mettre à jour'}
                           </button>
                           {user?.profil_etudiant?.cv && (
-                              <button type="button" onClick={() => window.open(user.profil_etudiant.cv, '_blank')} style={{ background:'none', border:'none', color:'var(--text-muted)', fontSize:'0.85rem', fontWeight:'800', cursor:'pointer', padding:0, display:'flex', alignItems:'center', gap:'0.25rem' }}>
+                              <button type="button" onClick={() => window.open(mediaUrl(user.profil_etudiant.cv), '_blank')} style={{ background:'none', border:'none', color:'var(--text-muted)', fontSize:'0.85rem', fontWeight:'800', cursor:'pointer', padding:0, display:'flex', alignItems:'center', gap:'0.25rem' }}>
                                 <Eye size={14} /> Voir
                               </button>
                           )}
@@ -351,7 +351,7 @@ const Profile = () => {
                               {selectedLM ? 'Nouvelle choisie' : 'Mettre à jour'}
                           </button>
                           {user?.profil_etudiant?.lettre_motivation && (
-                              <button type="button" onClick={() => window.open(user.profil_etudiant.lettre_motivation, '_blank')} style={{ background:'none', border:'none', color:'var(--text-muted)', fontSize:'0.85rem', fontWeight:'800', cursor:'pointer', padding:0, display:'flex', alignItems:'center', gap:'0.25rem' }}>
+                              <button type="button" onClick={() => window.open(mediaUrl(user.profil_etudiant.lettre_motivation), '_blank')} style={{ background:'none', border:'none', color:'var(--text-muted)', fontSize:'0.85rem', fontWeight:'800', cursor:'pointer', padding:0, display:'flex', alignItems:'center', gap:'0.25rem' }}>
                                 <Eye size={14} /> Voir
                               </button>
                           )}
@@ -361,12 +361,6 @@ const Profile = () => {
               </div>
             </div>
 
-            <div className="glass-panel" style={{ padding: '2rem', backgroundColor: 'var(--primary)', color: 'white', border: 'none', textAlign: 'center' }}>
-               <ShieldCheck size={32} style={{ marginBottom: '1rem', opacity: 0.9 }} />
-               <p style={{ fontSize: '0.9rem', lineHeight: 1.6, fontWeight: '700', margin: 0 }}>
-                 Vos données sont protégées et partagées uniquement lors de vos candidatures.
-               </p>
-            </div>
           </aside>
         )}
 

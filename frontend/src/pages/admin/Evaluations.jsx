@@ -22,6 +22,7 @@ import {
   MessageSquare
 } from 'lucide-react';
 import api from '../../services/api';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 const AdminEvaluations = () => {
   const [selectedEval, setSelectedEval] = useState(null);
@@ -43,7 +44,7 @@ const AdminEvaluations = () => {
     `${e.entreprise_nom}`.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  if (isLoading) return <div style={{ padding: '10rem 0', textAlign: 'center', color: 'var(--primary)' }}>Chargement de l'Audit Qualité...</div>;
+  if (isLoading) return <SkeletonLoader variant="dashboard" />;
 
   const avgScore = evaluations.length > 0 ? (evaluations.reduce((acc, curr) => acc + curr.note_globale, 0) / evaluations.length).toFixed(1) : '0.0';
   const recRate = evaluations.length > 0 ? ((evaluations.filter(e => e.recommanderait === 'Oui').length / evaluations.length) * 100).toFixed(0) : '0';

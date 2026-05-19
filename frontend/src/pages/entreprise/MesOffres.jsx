@@ -4,6 +4,7 @@ import { Trash2, Eye, Users, Edit, Briefcase, MapPin, Calendar, Clock } from 'lu
 
 import api from '../../services/api';
 import useLayoutStore from '../../store/layoutStore';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 const MesOffres = () => {
   const queryClient = useQueryClient();
@@ -39,7 +40,7 @@ const MesOffres = () => {
 
   const offres = Array.isArray(offresData) ? offresData : (offresData?.results || []);
 
-  if (isLoading) return <div style={{ padding: '5rem', textAlign: 'center' }}>Chargement de vos offres...</div>;
+  if (isLoading) return <SkeletonLoader variant="cards" />;
 
   return (
     <div className="animate-fade-in" style={{ maxWidth: '1400px', margin: '0 auto' }}>

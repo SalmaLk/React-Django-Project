@@ -51,6 +51,7 @@ import AdminLogs from './pages/admin/Logs';
 // Shared Pages
 import Settings from './pages/Settings';
 import Help from './pages/Help';
+import Notifications from './pages/Notifications';
 
 // Error Handling
 import ErrorToast from './components/common/ErrorToast';
@@ -103,6 +104,7 @@ function App() {
           <Route path="/espace/favoris" element={<Favoris />} />
           <Route path="/espace/settings" element={<Settings />} />
           <Route path="/espace/help" element={<Help />} />
+          <Route path="/espace/notifications" element={<Notifications />} />
 
           {/* Entreprise Routes */}
           <Route path="/espace/entreprise/profil" element={<ProfileEntreprise />} />

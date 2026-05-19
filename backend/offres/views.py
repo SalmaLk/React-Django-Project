@@ -123,7 +123,7 @@ class OffreDeStageViewSet(viewsets.ModelViewSet):
     serializer_class = OffreDeStageSerializer
     permission_classes = [permissions.IsAuthenticated, IsEntrepriseOwnerOrReadOnly]
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
-    filterset_fields = ['statut', 'domaine', 'teletravail', 'localisation', 'entreprise__nom', 'duree_semaines']
+    filterset_fields = ['statut', 'domaine', 'teletravail', 'localisation', 'entreprise__nom', 'duree_semaines', 'departement', 'departement__nom']
     search_fields = ['titre', 'description']
     ordering_fields = ['publie_le', 'gratification']
 

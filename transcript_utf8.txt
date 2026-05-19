@@ -1,0 +1,256 @@
+﻿Mesdames, messieurs, bonjour. Comme on
+le sait tous, la recherche de stage
+reste encore aujourd'hui une dÚmarche
+complexe et souvent fastidieuse. Que ce
+soit pour les Útudiants ou pour les
+entreprises, cette Útape clÚ du parcours
+universitaire est souvent ralenti par de
+nombreuses difficultÚs administratives
+et
+organisationnelles. On se retrouve donc
+avec des piles de papier Ó remplir, des
+documents qu'on finit par Úgarer, une
+perte de temps et mÛme des opportunitÚs
+qui passent Ó c¶tÚ. Nous avons donc
+dÚveloppÚ Stageflow, une plateforme
+numÚrique dÚdiÚe Ó la gestion des stages
+destinÚes aux Útudiants, entreprises et
+Útablissements. Elle vise Ó connecter
+les acteurs autour d'un outil unique et
+centralisÚ, d'automatiser les dÚmarches
+et de suivre facilement le parcours de
+stage. Pour mener Ó bien notre projet
+Stageflow, nous avons suivi une dÚmarche
+structurÚe Útape par Útape. Tout
+d'abord, on a commencÚ par une analyse
+des besoins des utilisateurs afin de
+bien comprendre leur attente. Puis nous
+sommes passÚs Ó la rÚdaction du cahier
+de charge en dÚfinissant prÚcisÚment les
+fonctionnalitÚs attendues. Par la suite,
+nous avons conþu l'architecture de la
+plateforme, rÚaliser les maquettes et
+structurer les bases de donnÚes. AprÞs
+cela, place au c£ur du projet, le
+dÚveloppement complet, aussi bien c¶tÚ
+frontend que backend. Et enfin, une
+phase de test qui nous a permis de
+corriger les bugs et de valider le bon
+fonctionnement de l'ensemble.
+Notre plateforme ouvre aux Útudiants un
+accÞs direct aux offres, leur permettant
+de candidater sans efforts et de suivre
+l'avancÚe de leurs demandes en toute
+transparence. Pour les entreprises, elle
+devient un vÚritable tableau de bord o¨
+publier facilement leurs opportunitÚs,
+organiser les candidatures et Úvaluer
+les stagiaire. Quant aux Útablissements,
+elle se fait partenaire stratÚgique
+validant convention, pilotant le suivi
+des stages en temps rÚel et exploitant
+des donnÚes prÚcise pour Úclairer leurs
+dÚcisions. Notre projet s'est dÚroulÚ
+sur une pÚriode de 13 semaines. Les deux
+premiÞres semaines ont ÚtÚ consacrÚes Ó
+l'analyse des besoins des utilisateurs
+et Ó la dÚfinition des fonctionnalitÚs
+attendues. Ensuite, nous avons dit 3
+semaines Ó la conception des diagrammes
+UML.
+Le design et le dÚveloppement complet de
+la plateforme c¶tÚ application et site
+web s'est allÚ sur cinq semaines
+permettant d'obtenir une premiÞre
+version fonctionnelle. Les deux semaines
+suivantes ont ÚtÚ utilisÚes pour
+amÚliorer l'ergonomie, corriger les bugs
+et optimiser les performances. Enfin, la
+derniÞre semaine a ÚtÚ rÚservÚe au
+dÚploiement final et Ó la rÚalisation de
+la vidÚo de prÚsentation.
+Pour soutenir l'Úvolution de Shlflow, de
+nouvelles fonctionnalitÚs seront
+progressivement introduites comme un
+chatpot interactive pour guider les
+utilisateur Ó chaque Útape. La
+plateforme restera accessible
+gratuitement aux Útudiants en cours de
+formation tandis qu'une offre payante
+sera mise en place pour les entreprises
+et les anciens dipl¶mÚs afin de
+renforcer la qualitÚ et la pÚrenitÚ du
+service. Bienvenue sur la page d'accueil
+de Stachfow o¨ l'utilisateur a le choix
+entre soit s'inscrire ou se connecter.
+Juste en dessous, chaque utilisateur
+trouve son r¶le Útudiant entreprise ou
+Útablissement avec une explication
+simple. On met aussi en avant les atouts
+de la plateforme garde de temps, suivi
+complet et communication fluide. Et pour
+finir, un petit rÚsumÚ en Útape par
+Útape qui explique comment tout
+fonctionne de l'inscription jusqu'Ó la
+fin de stage. La consultation des offres
+est accessible Ó tout visiteur. On peut
+effectuer une recherche d'offre par son
+titre. NÚanmoins, la candidature reste
+rÚservÚe aux Útudiants dÚjÓ inscrits. On
+peut Úgalement faire la recherche par le
+nom d'entreprise, mais seuls les
+Útudiants inscrits ont la possibilitÚ de
+mettre en favori les offres qui les
+intÚressent. La plateforme ne s'est
+limite pas au site web. Une application
+mobile est Úgalement disponible pour les
+Útudiants. La premiÞre Útape de
+l'inscription consiste Ó remplir
+correctement les champs. En cas
+d'erreur, comme par exemple pour la
+confirmation du mot de passe, l'Úclusion
+sera alerte. Les donnÚes insÚrÚes dans
+le premier formulaire seront
+sauvegardÚes dans la table utilisateur
+tandis que ceux du deuxiÞme seront
+sauvegardÚs dans la table d'Útudiant. Si
+on essaie de se connecter directement
+aprÞs l'inscription, on ne pourra pas y
+accÚder car on a mis en place un
+processus sÚcurisÚ avec une double
+authentification. Il reþoit un email de
+confirmation. C'est seulement aprÞs
+avoir cliquÚ sur le lien que son compte
+est activÚ. La recherche se fait de la
+mÛme faþon que sur le site. On peut
+Úventuellement voir les notifications,
+les stages, les candidatures ou le
+profil. On peut modifier les
+informations personnelles, les mettre Ó
+jour, voir la liste des offres favories
+et aussi la possibilitÚ de changer de
+mot de
+[Musique]
+passe. Pour candidater, on remplit le
+formulaire, insÞre le CV et on appuie
+sur le bouton postuler. Et c'est lÓ
+qu'elle appara¯t dans mes candidatures.
+On essaie avec un autre exemple, on
+remarque qu'on peut facilement
+l'allumer. Il est Úgalement possible de
+changer de photo de profil. On se
+dÚconnecte et se dirige vers le site. Se
+connecte dans l'espace du mÛme Útudiant.
+On constate que les fonctionnalitÚs
+restent les mÛmes. Les donnÚes sont bel
+et bien
+sauvegardÚes. On se dÚconnecte de
+nouveau de l'interface de l'Útudiant et
+on accÞde Ó l'espace de l'entreprise
+dans le but de vÚrifier la candidature
+envoyÚe par l'Útudiant. Dans la page
+principale, on retrouve les offres
+partagÚes par cette entreprise en la
+permettant d'ajouter d'autres offres en
+remplissant les
+formulaires. De modifier les donnÚes de
+l'£uvre.
+et mÛme de la
+supprimer. Ici, on vÚrifie les
+notifications, on retrouve les
+candidatures reþues par l'Útudiant. Par
+la suite, on se dirige vers les
+candidatures. On retrouve toute la liste
+des candidatures avec la possibilitÚ de
+consulter leur profil, le nom de l'offre
+et mÛme leur CV en acceptant ou en
+refusant leur candidature. On a
+Úgalement la gestion des stagiaires qui
+affiche la liste des stagiaires de cette
+entreprise. Pareil que pour l'Útudiant,
+on peut aussi modifier le mot de
+passe, lire le guide complet de
+l'entreprise dans conditions et aide.
+Et enfin, on se dÚconnecte. Et
+maintenant, on accÞde Ó l'interface du
+chef de dÚpartement.
+De son c¶tÚ, la page principale de cet
+acteur affiche les statistiques du
+nombre d'Útudiants total et par niveau,
+de l'Útat de candidature et de l'Útat de
+stage. Il a la possibilitÚ de voir son
+profil et de modifier ses donnÚes.
+Concernant les notifications, il reþoit
+l'acceptation de la candidature de son
+Útudiant. Il se dirige vers le bloc
+candidature afin d'insÚrer la
+convention. Dans le cas o¨ l'envoi
+dÚpasse 3 jours, elle est
+automatiquement refusÚe et l'Úvaluation
+de ce candidat qui sera rajoutÚ Ó la fin
+du stage. Le mÛme principe s'applique
+pour la gestion du changement du mot de
+passe et pour le guide complet du chef
+de dÚpartement dans le bloc condition et
+aide.
+On se redÚirige vers l'interface de
+l'entreprise. On reþoit la convention du
+candidat par son chef de dÚpartement
+dans les notification. On remarque le
+changement de l'Útat du stage et on peut
+consulter la
+convention. Dans l'espace Útudiant, on
+retrouve la notification d'acceptation
+et de celle de la convention.
+On voit que l'Útat de candidature est
+acceptÚ et l'Útat de stage est en cours.
+Tant que l'Útat de stage est en cours,
+on a l'autorisation de partager le
+rapport.
+Du c¶tÚ de l'entreprise, il reþoit la
+notification de la rÚception du rapport
+qui peut Ûtre consultÚ dans la gestion
+de stage. On a la possibilitÚ de marquer
+ses absences et ses justifications tant
+que l'Útat de stage est en
+cours. Si on repart dans l'interface du
+chef, on reþoit des notifications
+concernant la rÚception du rapport de
+stage et les absences du candidat
+visible directement dans le bloc de
+stagiaire. Une fois le stage terminÚ,
+l'entreprise peut Úvaluer le candidat,
+mais elle ne peut plus signaler
+d'absence Ó partir de ce
+moment-lÓ.
+L'Útudiant reþoit une notification dÞs
+que son Úvaluation est disponible qui
+peut consulter dans la section mes
+Úvaluations. De son c¶tÚ, le chef de
+dÚpartement reþoit lui aussi une
+notification et accÞde Ó l'Úvaluation de
+l'Útudiant via le blog stagiaire.
+Passons maintenant Ó l'admin. Dans le
+cas d'oubli, on peut rÚinitialiser le
+mot de passe en copiant le code envoyÚ
+dans l'email et taper le nouveau mot de
+passe. Pour l'admin, la page principale
+affiche les statistiques de la
+rÚpartition Útudiant, les stages
+terminÚs, le nombre d'Útudiants par
+dÚpartement.
+La section gestion des chefs permet de
+voir la liste des compes des chefs de
+dÚpartement et offre la possibilitÚ d'en
+crÚer un nouveau pour un nouveau chef de
+dÚpartement en lui transmettant par
+l'email ses
+identifiants. On voit que le chef de
+dÚpartement a bien reþu l'email envoyÚ
+par l'admin. Il a aussi le pouvoir de
+modifier les donnÚes des campes et le
+principe se rÚpÞte pour la modification
+des mot de passe et le centre d'aide et
+mÛme pour le
+profil. Et voilÓ qu'on arrive Ó terme.
+Merci pour votre attention. M.

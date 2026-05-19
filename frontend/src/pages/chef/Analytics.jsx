@@ -14,6 +14,7 @@ import {
   Award
 } from 'lucide-react';
 import api from '../../services/api';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 const GlassCard = ({ children, style, className = "" }) => (
   <div 
@@ -37,7 +38,7 @@ const Analytics = () => {
     }
   });
 
-  if (isLoading) return <div style={{ padding: '5rem', textAlign: 'center', color: 'var(--primary)' }}>Chargement des analyses du département...</div>;
+  if (isLoading) return <SkeletonLoader variant="dashboard" />;
   if (isError) return (
     <div style={{ padding: '5rem', textAlign: 'center' }}>
       <div style={{ color: 'var(--error)', fontSize: '1.2rem', fontWeight: '800', marginBottom: '1rem' }}>Erreur lors du chargement des données analytiques.</div>
@@ -258,8 +259,8 @@ const Analytics = () => {
            <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.9rem', marginBottom: '2rem' }}>Actions prioritaires nécessitant votre attention administrative.</p>
            
            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <ActionButton label="Valider les Conventions" link="/espace/chef/conventions" count={5} />
-              <ActionButton label="Évaluer les Rapports" link="/espace/chef/rapports" count={3} />
+              <ActionButton label="Valider les Conventions" link="/espace/chef/conventions" />
+              <ActionButton label="Évaluer les Rapports" link="/espace/chef/rapports" />
               <ActionButton label="Vérifier les Absences" link="/espace/chef/absences" />
            </div>
         </GlassCard>

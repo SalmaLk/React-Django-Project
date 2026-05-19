@@ -20,7 +20,8 @@ import {
   ArrowRight,
   Briefcase
 } from 'lucide-react';
-import api from '../services/api';
+import api, { mediaUrl } from '../services/api';
+import SkeletonLoader from '../components/ui/SkeletonLoader';
 
 const MyInternship = () => {
   const queryClient = useQueryClient();
@@ -48,6 +49,11 @@ const MyInternship = () => {
     }
   });
 
+  const { data: evaluationsRaw } = useQuery({
+    queryKey: ['my-evaluations-internship'],
+    queryFn: () => api.get('evaluations/').then(r => r.data),
+  });
+
   const conventions = Array.isArray(conventionsData) ? conventionsData : (conventionsData?.results || []);
   const sortedConventions = [...conventions].sort((a, b) => (b.id_convention || b.id) - (a.id_convention || a.id));
 
@@ -58,6 +64,11 @@ const MyInternship = () => {
   const activeConventionId = activeConvention ? (activeConvention.id_convention || activeConvention.id) : '';
   const reports = Array.isArray(reportsData) ? reportsData : (reportsData?.results || []);
   const activeReport = reports.find(r => r.offre === activeConvention?.offre_id);
+
+  const allEvaluations = Array.isArray(evaluationsRaw) ? evaluationsRaw : (evaluationsRaw?.results || []);
+  const activeEvaluation = activeConvention
+    ? allEvaluations.find(e => e.offre === activeConvention.offre_id) || null
+    : null;
 
   const signMutation = useMutation({
     mutationFn: (formData) => api.post(`conventions/${activeConvention.id || activeConvention.id_convention}/signer-etudiant/`, formData, {
@@ -102,7 +113,7 @@ const MyInternship = () => {
     reportMutation.mutate(formData);
   };
 
-  if (isLoading) return <div style={{ padding: '10rem 0', textAlign: 'center', color: 'var(--primary)' }}>Chargement de vos informations de stage...</div>;
+  if (isLoading) return <SkeletonLoader variant="detail" />;
 
   if (!activeConvention) {
     return (
@@ -128,7 +139,7 @@ const MyInternship = () => {
     { id: 'signature', label: 'Signatures', icon: Zap, done: !!activeConvention.signe_par_etudiant_le && !!activeConvention.signe_par_entreprise_le },
     { id: 'start', label: 'Début du Stage', icon: Calendar, done: activeConvention.candidature_statut === 'Stage_actif' || activeConvention.candidature_statut === 'Terminé' },
     { id: 'report', label: 'Dépôt Rapport', icon: FileText, done: !!activeReport },
-    { id: 'evaluation', label: 'Évaluation Finale', icon: Award, done: !!activeReport?.note }
+    { id: 'evaluation', label: 'Évaluation Finale', icon: Award, done: !!activeEvaluation }
   ];
 
   return (
@@ -219,10 +230,10 @@ const MyInternship = () => {
                     Téléchargez la convention, faites-la signer par toutes les parties, puis déposez-la ici pour validation finale.
                  </p>
                  <button className="secondary" style={{ width: '100%', padding: '1rem', borderRadius: '12px', fontWeight: '800', border: '1px solid var(--primary)33', color: 'var(--primary)' }} onClick={() => {
-                    const baseUrl = 'http://localhost:8000';
                     const file = activeConvention.fichier_signe || activeConvention.fichier_convention;
-                    if (!file) return;
-                    window.open(file.startsWith('http') ? file : `${baseUrl}${file.startsWith('/') ? '' : '/'}${file}`, '_blank');
+                    const url = mediaUrl(file);
+                    if (!url) return;
+                    window.open(url, '_blank');
                  }} disabled={!activeConvention.fichier_convention && !activeConvention.fichier_signe}>
                     <Download size={20} /> Télécharger le Document
                  </button>
@@ -268,16 +279,37 @@ const MyInternship = () => {
                     <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)', margin: 0, fontWeight: '600' }}>Le {new Date(activeReport.soumis_le).toLocaleDateString()}</p>
                  </div>
 
-                 {activeReport.note !== null ? (
-                    <div style={{ padding: '2.5rem', background: 'linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%)', borderRadius: '24px', textAlign: 'center', color: 'white', boxShadow: '0 10px 30px var(--primary-glow)' }}>
-                       <div style={{ fontSize: '0.8rem', fontWeight: '900', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: 0.9, marginBottom: '0.5rem' }}>NOTE ACADÉMIQUE</div>
-                       <div style={{ fontSize: '4rem', fontWeight: '950', lineHeight: 1 }}>{activeReport.note}<span style={{ fontSize: '1.5rem', opacity: 0.8 }}>/20</span></div>
-                       {activeReport.commentaire && <p style={{ marginTop: '1.5rem', fontSize: '1.05rem', fontStyle: 'italic', fontWeight: '500' }}>"{activeReport.commentaire}"</p>}
+                 {activeEvaluation ? (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                      <div style={{ padding: '2.5rem', background: 'linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%)', borderRadius: '24px', textAlign: 'center', color: 'white', boxShadow: '0 10px 30px var(--primary-glow)' }}>
+                        <div style={{ fontSize: '0.8rem', fontWeight: '900', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: 0.9, marginBottom: '0.5rem' }}>ÉVALUATION ENTREPRISE</div>
+                        <div style={{ fontSize: '4rem', fontWeight: '950', lineHeight: 1 }}>{activeEvaluation.note_globale}<span style={{ fontSize: '1.5rem', opacity: 0.8 }}>/20</span></div>
+                        <div style={{ marginTop: '0.75rem', fontSize: '0.85rem', opacity: 0.85, fontWeight: '600' }}>{activeEvaluation.entreprise_nom}</div>
+                        {activeEvaluation.commentaires && <p style={{ marginTop: '1.25rem', fontSize: '1rem', fontStyle: 'italic', fontWeight: '500', opacity: 0.9 }}>"{activeEvaluation.commentaires}"</p>}
+                      </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                        {[
+                          ['Qualité du travail', activeEvaluation.qualite_travail],
+                          ['Comportement', activeEvaluation.comportement],
+                          ['Adaptabilité', activeEvaluation.adaptabilite],
+                          ["Travail d'équipe", activeEvaluation.travail_equipe],
+                        ].map(([label, val]) => (
+                          <div key={label} style={{ padding: '0.9rem 1rem', borderRadius: '12px', backgroundColor: 'var(--surface-hover)', border: '1px solid var(--surface-border)' }}>
+                            <div style={{ fontSize: '0.7rem', fontWeight: '800', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.05em', marginBottom: '0.35rem' }}>{label}</div>
+                            <div style={{ display: 'flex', gap: '3px', alignItems: 'center' }}>
+                              {[1,2,3,4,5].map(i => (
+                                <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill={i <= val ? '#f59e0b' : 'none'} stroke={i <= val ? '#f59e0b' : 'var(--surface-border)'} strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                              ))}
+                              <span style={{ marginLeft: '4px', fontSize: '0.78rem', fontWeight: '800', color: 'var(--primary)' }}>{val}/5</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                  ) : (
                     <div style={{ padding: '2rem', border: '2px dashed var(--surface-border)', borderRadius: '20px', textAlign: 'center' }}>
                        <Clock size={32} color="var(--text-muted)" style={{ marginBottom: '1rem' }} />
-                       <p style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--text-muted)' }}>Évaluation académique en cours...</p>
+                       <p style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: 'var(--text-muted)' }}>En attente de l'évaluation entreprise...</p>
                     </div>
                  )}
               </div>

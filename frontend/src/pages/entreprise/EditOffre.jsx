@@ -1,6 +1,7 @@
 ﻿import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, Save } from 'lucide-react';
 import api from '../../services/api';
 
@@ -12,11 +13,21 @@ const EditOffre = () => {
   const [apiError, setApiError] = useState('');
   const navigate = useNavigate();
 
+  const { data: departements = [] } = useQuery({
+    queryKey: ['departements'],
+    queryFn: async () => {
+      const res = await api.get('etablissements/departements/');
+      return res.data.results ?? res.data;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+
   useEffect(() => {
     const fetchOffer = async () => {
       const result = await api.safeRequest(api.get(`offres/${id}/`));
       if (result.ok) {
-        reset(result.value.data);
+        const data = result.value.data;
+        reset({ ...data, departement_id: data.departement ?? '' });
       } else {
         setApiError('Failed to load offer details.');
       }
@@ -36,6 +47,8 @@ const EditOffre = () => {
     delete updateData.entreprise;
     delete updateData.publie_le;
     delete updateData.duree_semaines;
+    delete updateData.departement;
+    if (updateData.departement_id) updateData.departement_id = Number(updateData.departement_id);
 
     const result = await api.safeRequest(api.patch(`offres/${id}/`, updateData));
     
@@ -108,8 +121,14 @@ const EditOffre = () => {
           </div>
 
           <div>
-            <label htmlFor="domaine">Domain</label>
-            <input id="domaine" placeholder="e.g., Informatique" {...register('domaine', { required: 'Required' })} />
+            <label htmlFor="departement_id">Département <span style={{ color: 'var(--error)' }}>*</span></label>
+            <select id="departement_id" {...register('departement_id', { required: 'Champ requis' })}>
+              <option value="">Sélectionner un département</option>
+              {departements.map(d => (
+                <option key={d.id} value={d.id}>{d.nom}</option>
+              ))}
+            </select>
+            {errors.departement_id && <span style={{ color: 'var(--error)', fontSize: '0.8rem' }}>{errors.departement_id.message}</span>}
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

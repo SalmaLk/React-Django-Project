@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import SkeletonLoader from '../components/ui/SkeletonLoader';
 
 const Candidatures = () => {
   const queryClient = useQueryClient();
@@ -46,7 +47,7 @@ const Candidatures = () => {
     }
   });
 
-  if (isLoading) return <div style={{ padding: '10rem 0', textAlign: 'center', color: 'var(--primary)' }}>Chargement de vos candidatures...</div>;
+  if (isLoading) return <SkeletonLoader variant="cards" />;
 
   const getStatusBadge = (status) => {
     switch (status) {

@@ -8,9 +8,7 @@ import {
   GraduationCap,
   Mail,
   Lock,
-  ArrowRight,
-  ShieldCheck,
-  Zap
+  ArrowRight
 } from 'lucide-react';
 import useAuthStore from '../store/authStore';
 import useLayoutStore from '../store/layoutStore';
@@ -84,48 +82,26 @@ const Login = () => {
 
       <div className="animate-fade-in" style={{
         width: '100%',
-        maxWidth: '900px',
-        display: 'grid',
-        gridTemplateColumns: '0.9fr 1.1fr',
-        gap: '3rem',
+        maxWidth: '460px',
+        display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
+        gap: '0.75rem',
         zIndex: 10
       }}>
 
-        {/* Left Side: Brand & Value Prop */}
-        <div style={{ paddingRight: '1rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.75rem' }}>
-            <div style={{ width: '38px', height: '38px', borderRadius: '12px', background: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 20px var(--primary-glow)' }}>
-              <GraduationCap size={22} color="white" />
+        {/* Brand & Title */}
+        <div style={{ textAlign: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+            <div style={{ width: '52px', height: '52px', borderRadius: '16px', background: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 20px var(--primary-glow)' }}>
+              <GraduationCap size={30} color="white" />
             </div>
-            <span style={{ fontSize: '1.4rem', fontWeight: '950', color: textColor, letterSpacing: '-0.04em' }}>internHub</span>
-          </div>
-
-          <h1 style={{ fontSize: '2rem', fontWeight: '950', color: textColor, lineHeight: 1.1, marginBottom: '1rem', letterSpacing: '-0.03em' }}>
-            {t('login.headingPre')} <span className="gradient-text">{t('login.headingAccent')}</span> {t('login.headingPost')}
-          </h1>
-          <p style={{ fontSize: '0.95rem', color: mutedTextColor, lineHeight: 1.6, marginBottom: '2rem', maxWidth: '400px' }}>
-            {t('login.description')}
-          </p>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-            {[
-              { icon: ShieldCheck, text: t('login.feature1'), color: 'var(--success)' },
-              { icon: Zap, text: t('login.feature2'), color: 'var(--primary)' },
-              { icon: Zap, text: t('login.feature3'), color: 'var(--accent)' }
-            ].map((item, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <div style={{ padding: '0.4rem', background: isDarkMode ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)', borderRadius: '8px', color: item.color }}>
-                  <item.icon size={16} />
-                </div>
-                <span style={{ color: isDarkMode ? 'rgba(255,255,255,0.8)' : '#475569', fontWeight: '600', fontSize: '0.9rem' }}>{item.text}</span>
-              </div>
-            ))}
+            <span style={{ fontSize: '2rem', fontWeight: '950', color: textColor, letterSpacing: '-0.04em' }}>internHub</span>
           </div>
         </div>
 
-        {/* Right Side: Login Form */}
-        <div className="glass-panel" style={{ padding: '2.5rem', backgroundColor: cardBg, border: `1px solid ${inputBorder}` }}>
+        {/* Login Form */}
+        <div className="glass-panel" style={{ padding: '2.5rem', backgroundColor: cardBg, border: `1px solid ${inputBorder}`, width: '100%' }}>
           <div style={{ marginBottom: '1.75rem' }}>
             <h2 style={{ fontSize: '1.6rem', fontWeight: '950', color: textColor, marginBottom: '0.4rem' }}>{t('login.welcomeBack')}</h2>
             <p style={{ color: mutedTextColor, fontSize: '0.95rem', fontWeight: '600' }}>{t('login.subtitle')}</p>

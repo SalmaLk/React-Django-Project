@@ -6,6 +6,8 @@ class OffreDeStageSerializer(serializers.ModelSerializer):
     id = serializers.ReadOnlyField(source='id_offre')
     entreprise = EntrepriseSerializer(read_only=True)
     entreprise_id = serializers.IntegerField(write_only=True, required=False)
+    departement_id = serializers.IntegerField(write_only=True, required=False, allow_null=True)
+    departement_nom = serializers.SerializerMethodField()
     candidatures_count = serializers.SerializerMethodField()
     pending_count = serializers.SerializerMethodField()
     is_favori = serializers.SerializerMethodField()
@@ -13,6 +15,9 @@ class OffreDeStageSerializer(serializers.ModelSerializer):
     class Meta:
         model = OffreDeStage
         fields = '__all__'
+
+    def get_departement_nom(self, obj):
+        return obj.departement.nom if obj.departement else None
 
     def get_candidatures_count(self, obj):
         return obj.candidatures.count()

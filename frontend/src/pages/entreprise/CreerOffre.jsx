@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useForm, useWatch, Controller } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import api from '../../services/api';
 import DatePicker from '../../components/DatePicker';
 
@@ -26,6 +27,15 @@ const CreerOffre = () => {
   const [apiError, setApiError] = useState('');
   const navigate = useNavigate();
 
+  const { data: departements = [] } = useQuery({
+    queryKey: ['departements'],
+    queryFn: async () => {
+      const res = await api.get('etablissements/departements/');
+      return res.data.results ?? res.data;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+
   const dateDebut = useWatch({ control, name: 'date_debut' });
   const dateFin = useWatch({ control, name: 'date_fin' });
   const duree = calculateDuration(dateDebut, dateFin);
@@ -33,6 +43,7 @@ const CreerOffre = () => {
   const onSubmit = async (data) => {
     setIsLoading(true);
     setApiError('');
+    if (data.departement_id) data.departement_id = Number(data.departement_id);
     const result = await api.safeRequest(api.post('offres/', data));
     if (result.ok) {
       navigate('/espace/entreprise/offres');
@@ -83,13 +94,17 @@ const CreerOffre = () => {
               {errors.titre && <span style={{ color: 'var(--error)', fontSize: '0.8rem', marginTop: '0.25rem', display: 'block' }}>{errors.titre.message}</span>}
             </div>
             <div>
-              <label htmlFor="domaine">Domaine <span style={{ color: 'var(--error)' }}>*</span></label>
-              <input
-                id="domaine"
-                placeholder="ex : Informatique"
-                {...register('domaine', { required: 'Champ requis' })}
-              />
-              {errors.domaine && <span style={{ color: 'var(--error)', fontSize: '0.8rem', marginTop: '0.25rem', display: 'block' }}>{errors.domaine.message}</span>}
+              <label htmlFor="departement_id">Département <span style={{ color: 'var(--error)' }}>*</span></label>
+              <select
+                id="departement_id"
+                {...register('departement_id', { required: 'Champ requis' })}
+              >
+                <option value="">Sélectionner un département</option>
+                {departements.map(d => (
+                  <option key={d.id} value={d.id}>{d.nom}</option>
+                ))}
+              </select>
+              {errors.departement_id && <span style={{ color: 'var(--error)', fontSize: '0.8rem', marginTop: '0.25rem', display: 'block' }}>{errors.departement_id.message}</span>}
             </div>
           </div>
 

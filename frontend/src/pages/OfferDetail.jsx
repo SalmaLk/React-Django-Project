@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import api from '../services/api';
 import useAuthStore from '../store/authStore';
+import SkeletonLoader from '../components/ui/SkeletonLoader';
 
 /* ─── Shared badge ────────────────────────────────────────────── */
 const BADGE_VARIANTS = {
@@ -154,11 +155,7 @@ const OfferDetail = () => {
     }
   };
 
-  if (isPending) return (
-    <div style={{ padding: '8rem 0', textAlign: 'center', color: 'var(--primary)', fontWeight: 600 }}>
-      Chargement de l'offre…
-    </div>
-  );
+  if (isPending) return <SkeletonLoader variant="detail" />;
   if (isError) return (
     <div style={{ padding: '8rem 0', textAlign: 'center', color: 'var(--error)', fontWeight: 600 }}>
       Erreur lors du chargement de l'offre.

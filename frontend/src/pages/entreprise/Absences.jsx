@@ -11,6 +11,7 @@ import {
   Calendar
 } from 'lucide-react';
 import api from '../../services/api';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 const STATUT_CONFIG = {
   Signaler: { label: 'Signalée', color: 'var(--warning)', bg: 'rgba(245,158,11,0.1)', icon: AlertCircle },
@@ -78,7 +79,7 @@ const EntrepriseAbsences = () => {
     signalMutation.mutate({ ...form, candidature: Number(form.candidature) });
   };
 
-  if (isLoading) return <div style={{ padding: '5rem', textAlign: 'center' }}>Chargement des absences...</div>;
+  if (isLoading) return <SkeletonLoader variant="table" />;
   if (isError) return <div style={{ padding: '5rem', textAlign: 'center', color: 'var(--error)' }}>Erreur lors du chargement.</div>;
 
   const counts = {

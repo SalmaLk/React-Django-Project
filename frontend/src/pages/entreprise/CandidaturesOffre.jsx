@@ -75,7 +75,7 @@ const CandidaturesOffre = () => {
   if (isLoading) return <div style={{ padding: '5rem', textAlign: 'center' }}>Loading candidates...</div>;
   if (isError) return (
     <div style={{ padding: '5rem', textAlign: 'center', color: 'var(--error)' }}>
-      {error?.message || 'Error loading candidates.'}
+      {error?.message || 'Erreur lors du chargement des candidatures.'}
     </div>
   );
 
@@ -102,8 +102,8 @@ const CandidaturesOffre = () => {
       )}
 
       {candidatures.length === 0 ? (
-        <div className="card" style={{ textAlign: 'center', padding: '5rem', border: '2px dashed var(--border)', background: 'transparent' }}>
-          <p style={{ color: 'var(--text-muted)' }}>No candidates have applied to this offer yet.</p>
+        <div className="glass-panel" style={{ textAlign: 'center', padding: '5rem', border: '2px dashed var(--surface-border)' }}>
+          <p style={{ color: 'var(--text-muted)', fontWeight: 600 }}>Aucun candidat n'a encore postulé à cette offre.</p>
         </div>
       ) : (
         <div style={{ display: 'grid', gap: '1.5rem' }}>

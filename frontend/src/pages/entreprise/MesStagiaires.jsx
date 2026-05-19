@@ -16,6 +16,7 @@ import {
   Clock
 } from 'lucide-react';
 import api from '../../services/api';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 const MesStagiaires = () => {
   const queryClient = useQueryClient();
@@ -92,7 +93,7 @@ const MesStagiaires = () => {
     return fullName.includes(searchTerm.toLowerCase()) || i.offre_detail?.titre.toLowerCase().includes(searchTerm.toLowerCase());
   });
 
-  if (isLoading) return <div style={{ padding: '5rem', textAlign: 'center' }}>Chargement des stagiaires...</div>;
+  if (isLoading) return <SkeletonLoader variant="table" />;
   if (isError) return <div style={{ padding: '5rem', textAlign: 'center', color: 'var(--error)' }}>Erreur lors du chargement des stagiaires.</div>;
 
   return (

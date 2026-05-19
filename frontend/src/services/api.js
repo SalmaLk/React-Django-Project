@@ -4,11 +4,21 @@ import { ApiError, NetworkError, AuthError, BaseError } from '../utils/errors';
 import { errorBus } from '../utils/errorBus';
 import { wrapPromise } from '../utils/result';
 
-const API_URL = 'http://127.0.0.1:8000/api/v1/';
+const BACKEND_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000';
+const API_URL = `${BACKEND_URL}/api/v1/`;
+
+export const mediaUrl = (path) => {
+  if (!path) return null;
+  if (path.startsWith('http')) return path;
+  return `${BACKEND_URL}${path.startsWith('/') ? '' : '/'}${path}`;
+};
 
 const api = axios.create({
   baseURL: API_URL,
 });
+
+// Serialise concurrent token refreshes — only one in-flight at a time.
+let refreshPromise = null;
 
 // Request interceptor for API calls
 api.interceptors.request.use(
@@ -66,35 +76,41 @@ api.interceptors.response.use(
       }
 
       if (refreshToken) {
+        if (!refreshPromise) {
+          refreshPromise = axios
+            .post(`${BACKEND_URL}/api/v1/auth/refresh/`, { refresh: refreshToken })
+            .then((res) => {
+              const newToken = res.data.access;
+              const newRefresh = res.data.refresh;
+              useAuthStore.getState().setToken(newToken);
+              if (newRefresh) {
+                sessionStorage.setItem('refresh_token', newRefresh);
+                useAuthStore.getState().setAuth(
+                  useAuthStore.getState().user,
+                  newToken,
+                  newRefresh
+                );
+              }
+              return newToken;
+            })
+            .catch((refreshError) => {
+              console.error('[API] Token refresh failed:', refreshError?.response?.data ?? refreshError.message);
+              useAuthStore.getState().logout();
+              if (window.location.pathname !== '/login') {
+                window.location.href = '/login';
+              }
+              return Promise.reject(new AuthError('Session expirée. Veuillez vous reconnecter.'));
+            })
+            .finally(() => {
+              refreshPromise = null;
+            });
+        }
+
         try {
-          const res = await axios.post(`${API_URL}auth/refresh/`, {
-            refresh: refreshToken
-          });
-
-          if (res.status === 200) {
-            const newToken = res.data.access;
-            const newRefresh = res.data.refresh; // present when ROTATE_REFRESH_TOKENS=True
-
-            // Persist both tokens so the next rotation uses the latest refresh token
-            useAuthStore.getState().setToken(newToken);
-            if (newRefresh) {
-              sessionStorage.setItem('refresh_token', newRefresh);
-              useAuthStore.getState().setAuth(
-                useAuthStore.getState().user,
-                newToken,
-                newRefresh
-              );
-            }
-
-            originalRequest.headers.Authorization = `Bearer ${newToken}`;
-            return api(originalRequest);
-          }
-        } catch (refreshError) {
-          console.error('[API] Token refresh failed:', refreshError?.response?.data ?? refreshError.message);
-          useAuthStore.getState().logout();
-          if (window.location.pathname !== '/login') {
-            window.location.href = '/login';
-          }
+          const newToken = await refreshPromise;
+          originalRequest.headers.Authorization = `Bearer ${newToken}`;
+          return api(originalRequest);
+        } catch {
           return Promise.reject(new AuthError('Session expirée. Veuillez vous reconnecter.'));
         }
       } else {

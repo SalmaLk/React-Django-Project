@@ -5,6 +5,7 @@ import {
   AlertCircle, Zap, RefreshCw
 } from 'lucide-react';
 import api from '../../services/api';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 const TYPE_FILTERS = [
   { id: 'all',              label: 'Tous',          icon: Activity   },
@@ -161,9 +162,7 @@ const AdminLogs = () => {
 
       {/* TIMELINE */}
       {isLoading ? (
-        <div className="glass-panel" style={{ padding: '6rem', textAlign: 'center', color: 'var(--primary)', fontWeight: '700' }}>
-          Chargement du journal...
-        </div>
+        <SkeletonLoader variant="timeline" />
       ) : isError ? (
         <div className="glass-panel" style={{ padding: '4rem', textAlign: 'center', color: 'var(--error)' }}>
           <AlertCircle size={40} style={{ marginBottom: '1rem' }} />

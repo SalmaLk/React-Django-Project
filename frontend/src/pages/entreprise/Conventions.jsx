@@ -8,7 +8,7 @@ import {
   CheckCircle2, 
   AlertCircle 
 } from 'lucide-react';
-import api from '../../services/api';
+import api, { mediaUrl } from '../../services/api';
 
 const Conventions = () => {
   const [file, setFile] = useState(null);
@@ -49,7 +49,7 @@ const Conventions = () => {
   };
 
   if (isLoading) return <div style={{ padding: '5rem', textAlign: 'center' }}>Loading conventions...</div>;
-  if (isError) return <div style={{ padding: '5rem', textAlign: 'center', color: 'var(--error)' }}>Error loading conventions. Check API status.</div>;
+  if (isError) return <div style={{ padding: '5rem', textAlign: 'center', color: 'var(--error)' }}>Erreur lors du chargement des conventions. Vérifiez l'état de l'API.</div>;
 
   return (
     <div>
@@ -80,8 +80,8 @@ const Conventions = () => {
           <div style={{ marginBottom: '1.5rem', color: 'var(--text-muted)' }}>
              <FileCheck size={48} />
           </div>
-          <h3 style={{ marginBottom: '0.5rem' }}>No active conventions</h3>
-          <p style={{ color: 'var(--text-muted)' }}>Conventions will appear here once you accept a candidate.</p>
+          <h3 style={{ marginBottom: '0.5rem' }}>Aucune convention active</h3>
+          <p style={{ color: 'var(--text-muted)' }}>Les conventions apparaîtront ici dès qu'une candidature sera acceptée.</p>
         </div>
       ) : (
         <div style={{ display: 'grid', gap: '2rem' }}>
@@ -131,22 +131,18 @@ const Conventions = () => {
 
                 {(conv.fichier_convention || conv.fichier_signe) && (
                   <button className="secondary" style={{ width: '100%' }} onClick={() => {
-                    const baseUrl = 'http://localhost:8000';
-                    const fileToDownload = conv.fichier_signe || conv.fichier_convention;
-                    const fileUrl = fileToDownload.startsWith('http') 
-                      ? fileToDownload 
-                      : `${baseUrl}${fileToDownload.startsWith('/') ? '' : '/'}${fileToDownload}`;
-                    window.open(fileUrl, '_blank');
+                    const url = mediaUrl(conv.fichier_signe || conv.fichier_convention);
+                    if (url) window.open(url, '_blank');
                   }}>
                     <Eye size={18} />
-                    {conv.fichier_signe ? 'View Signed Document' : 'View Original Template'}
+                    {conv.fichier_signe ? 'Voir le Document Signé' : 'Voir le Modèle de Convention'}
                   </button>
                 )}
                 
                 {conv.statut !== 'Validée' && (
                   <label className="primary" style={{ cursor: 'pointer', textAlign: 'center', marginBottom: 0 }}>
                     <Upload size={18} />
-                    {uploadingId === (conv.id || conv.id_convention) ? 'Uploading...' : 'Sign & Upload'}
+                    {uploadingId === (conv.id || conv.id_convention) ? 'Envoi...' : 'Signer & Déposer'}
                     <input 
                       type="file" 
                       onChange={(e) => handleFileUpload(e, conv.id || conv.id_convention)} 

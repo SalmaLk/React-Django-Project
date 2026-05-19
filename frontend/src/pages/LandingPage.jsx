@@ -504,7 +504,7 @@ export default function LandingPage() {
                   Voir les offres <ArrowRight size={17} />
                 </Link>
                 <Link to="/register" className="lp-hero-cta-sec">
-                  S'inscrire gratuitement
+                  S'inscrire maintenant
                 </Link>
               </div>
 
@@ -659,11 +659,11 @@ export default function LandingPage() {
             </h2>
             <p className="lp-cta-sub">
               Rejoignez StageFlow et accédez à des centaines d'offres de stage
-              sélectionnées pour vous, gratuitement.
+              sélectionnées pour vous, maintenant.
             </p>
             <div className="lp-cta-btns">
               <Link to="/register" className="lp-hero-cta-main">
-                Commencer gratuitement <ArrowRight size={17} />
+                Commencer maintenant <ArrowRight size={17} />
               </Link>
               <Link to="/login" className="lp-hero-cta-sec">
                 Se connecter

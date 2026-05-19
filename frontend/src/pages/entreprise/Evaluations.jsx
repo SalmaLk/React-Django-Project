@@ -12,6 +12,7 @@ import {
   FileText
 } from 'lucide-react';
 import api from '../../services/api';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 const InteractiveStars = ({ value, onChange }) => {
   const [hover, setHover] = useState(0);
@@ -118,7 +119,7 @@ const EntrepriseEvaluations = () => {
     return name.includes(searchTerm.toLowerCase()) || s.offre_detail?.titre.toLowerCase().includes(searchTerm.toLowerCase());
   });
 
-  if (isLoading) return <div style={{ padding: '5rem', textAlign: 'center' }}>Chargement...</div>;
+  if (isLoading) return <SkeletonLoader variant="table" />;
 
   return (
     <div className="animate-fade-in" style={{ maxWidth: '1200px', margin: '0 auto' }}>

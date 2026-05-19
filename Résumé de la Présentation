@@ -1,0 +1,49 @@
+Voici une transcription synthétique et détaillée de la présentation de la plateforme **StageFlow** :
+
+### Résumé de la Présentation
+La recherche de stage est souvent un processus complexe et fastidieux, marqué par des difficultés administratives et organisationnelles. **StageFlow** est une plateforme numérique conçue pour centraliser les échanges, automatiser les démarches et assurer un suivi fluide du parcours de stage pour les étudiants, les entreprises et les établissements de formation. Le projet a été réalisé en 13 semaines, incluant l'analyse des besoins, la conception, le développement (front-end et back-end) et une phase de tests.
+
+---
+
+### Fonctionnalités par Acteur
+
+#### 1. Étudiant (Web et Mobile)
+*   **Inscription et Profil :** Création de compte avec authentification à double facteur (email de confirmation). Gestion des informations personnelles et académiques.
+*   **Recherche d'Offres :** Consultation des offres disponibles avec filtres par titre, domaine ou entreprise.
+*   **Candidature :** Soumission de candidatures simplifiée avec téléchargement de CV au format PDF.
+*   **Suivi :** Consultation de l'état des candidatures (en attente, acceptée, refusée) et du stage en cours.
+*   **Gestion de Stage :** Envoi du rapport de stage directement via la plateforme.
+*   **Évaluations :** Consultation des notes et commentaires laissés par l'entreprise à la fin du stage.
+*   **Favoris :** Possibilité de sauvegarder des offres pour une consultation ultérieure.
+
+#### 2. Entreprise
+*   **Gestion des Offres :** Publication, modification et suppression d'offres de stage.
+*   **Gestion des Candidatures :** Consultation des profils et CV des candidats, avec option d'acceptation ou de refus.
+*   **Suivi des Stagiaires :** Consultation des conventions et des rapports de stage.
+*   **Gestion des Absences :** Signalement et justification des absences des stagiaires.
+*   **Évaluation :** Notation des stagiaires sur divers critères (comportement, adaptabilité, travail d'équipe, qualité du travail) et ajout de commentaires à la fin du stage.
+
+#### 3. Chef de Département (Établissement)
+*   **Tableau de Bord Statistique :** Visualisation du nombre d'étudiants par niveau (Licence, Master), du statut des candidatures et des stages.
+*   **Validation Administrative :** Insertion et validation des conventions de stage (avec un délai de réponse de 3 jours).
+*   **Suivi Global :** Consultation de la liste des stagiaires, de leurs rapports, de leurs absences et de leurs évaluations finales.
+*   **Support :** Accès à un guide administratif complet.
+
+#### 4. Administrateur
+*   **Statistiques Globales :** Vue d'ensemble sur le nombre total d'étudiants, de candidatures, de stagiaires, d'entreprises et de stages terminés.
+*   **Gestion des Comptes :** Création et modification des comptes pour les chefs de département.
+*   **Sécurité :** Réinitialisation des mots de passe via un code envoyé par email.
+*   **Maintenance :** Accès aux outils de gestion technique et aux conditions d'administration.
+
+---
+
+### Flux de Travail (Workflow) entre les Acteurs
+
+1.  **Publication & Candidature :** L'**Entreprise** publie une offre. L'**Étudiant** postule.
+2.  **Sélection :** L'**Entreprise** reçoit une notification, consulte le CV et accepte la candidature.
+3.  **Convention :** Le **Chef de Département** est notifié de l'acceptation et dépose la convention de stage sur la plateforme.
+4.  **Déroulement du Stage :** L'**Étudiant** commence son stage. L'**Entreprise** peut signaler des absences si nécessaire.
+5.  **Rapport :** Durant le stage, l'**Étudiant** dépose son rapport. L'**Entreprise** et le **Chef de Département** peuvent le consulter.
+6.  **Clôture :** Une fois le stage terminé, l'**Entreprise** remplit le formulaire d'évaluation. L'**Étudiant** et le **Chef de Département** reçoivent une notification pour consulter l'évaluation finale.
+
+Cette structure collaborative permet une transparence totale et réduit considérablement les délais administratifs traditionnels.

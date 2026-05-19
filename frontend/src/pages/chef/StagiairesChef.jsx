@@ -22,6 +22,7 @@ import {
 import MetricCircle from '../../components/ui/MetricCircle';
 import api from '../../services/api';
 import useLayoutStore from '../../store/layoutStore';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 const StagiairesChef = () => {
   const { isDarkMode } = useLayoutStore();
@@ -78,7 +79,7 @@ const StagiairesChef = () => {
     c.offre_detail?.titre?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  if (isLoading) return <div style={{ padding: '5rem', textAlign: 'center', color: 'var(--primary)' }}>Chargement du suivi global...</div>;
+  if (isLoading) return <SkeletonLoader variant="table" />;
 
   return (
     <div className="animate-fade-in" style={{ maxWidth: '1400px', margin: '0 auto' }}>

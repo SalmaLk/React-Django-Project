@@ -19,6 +19,7 @@ import {
   Loader2
 } from 'lucide-react';
 import api from '../../services/api';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 const AdminAnalytics = () => {
   const [isExporting, setIsExporting] = useState(false);
@@ -54,7 +55,7 @@ const AdminAnalytics = () => {
     }
   });
 
-  if (isLoading) return <div style={{ padding: '10rem 0', textAlign: 'center', color: 'var(--primary)' }}>Chargement de l'Intelligence Plateforme...</div>;
+  if (isLoading) return <SkeletonLoader variant="dashboard" />;
   if (isError) return (
     <div style={{ padding: '10rem 0', textAlign: 'center' }}>
       <div style={{ color: 'var(--error)', fontSize: '1.2rem', fontWeight: '800', marginBottom: '1rem' }}>Erreur lors du chargement des statistiques.</div>
@@ -69,7 +70,7 @@ const AdminAnalytics = () => {
       <div style={{ marginBottom: '4rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '2rem' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', color: 'var(--primary)', fontWeight: '700', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '0.15em', marginBottom: '1rem' }}>
-            <Globe size={14} /> Platform Intelligence
+            <Globe size={14} /> Intelligence Plateforme
           </div>
           <h1 style={{ fontSize: '3rem', fontWeight: '900', color: 'var(--text-main)', letterSpacing: '-0.02em', margin: 0 }}>
             Tableau de <span className="gradient-text">Bord Global</span>
@@ -112,6 +113,9 @@ const AdminAnalytics = () => {
            </div>
         </div>
       </div>
+
+      {/* CANDIDATURE PIPELINE DONUT */}
+      <CandidaturePipeline overview={overview} />
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 400px', gap: '3rem', alignItems: 'start' }}>
         
@@ -194,10 +198,111 @@ const AdminAnalytics = () => {
                 </div>
               ))}
             </div>
-            <button className="secondary" style={{ width: '100%', marginTop: '2.5rem', padding: '1rem', borderRadius: '12px', fontSize: '0.9rem', fontWeight: '800' }}>
+            <button 
+              className="secondary" 
+              onClick={() => window.location.href = '/espace/admin/utilisateurs'}
+              style={{ width: '100%', marginTop: '1.5rem', padding: '1rem', borderRadius: '12px', fontSize: '0.9rem', fontWeight: '800', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+            >
                Voir tout l'historique
                <ChevronRight size={18} />
             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const PIPELINE_COLORS = ['var(--success)', 'var(--primary)', 'var(--warning)', 'var(--error)'];
+
+const CandidaturePipeline = ({ overview }) => {
+  const segments = [
+    { label: 'Stages terminés',  value: overview.completed_internships ?? 0 },
+    { label: 'Stages en cours',  value: overview.active_internships ?? 0 },
+    { label: 'Candidatures',     value: Math.max(0, (overview.total_candidatures ?? 0) - (overview.active_internships ?? 0) - (overview.completed_internships ?? 0)) },
+  ].filter(s => s.value > 0);
+
+  const total = segments.reduce((a, s) => a + s.value, 0);
+  if (total === 0) return null;
+
+  let cumulative = 0;
+  const slices = segments.map((s, i) => {
+    const pct = (s.value / total) * 100;
+    const slice = { ...s, pct, start: cumulative, color: PIPELINE_COLORS[i] };
+    cumulative += pct;
+    return slice;
+  });
+
+  return (
+    <div className="glass-panel" style={{ padding: '2.5rem 3rem', marginBottom: '2.5rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--primary)', fontSize: '0.75rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.4rem' }}>
+            <PieChart size={14} /> Pipeline des Candidatures
+          </div>
+          <h3 style={{ margin: 0, fontSize: '1.4rem', fontWeight: '900', color: 'var(--text-main)' }}>
+            Répartition des {total.toLocaleString('fr-FR')} dossiers actifs
+          </h3>
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: '4rem', flexWrap: 'wrap' }}>
+        {/* Donut */}
+        <div style={{ position: 'relative', width: 160, height: 160, flexShrink: 0 }}>
+          <svg viewBox="0 0 36 36" style={{ width: '100%', height: '100%' }}>
+            {slices.map((s, i) => {
+              const r = 16;
+              const circ = 2 * Math.PI * r;
+              const dash = (s.pct / 100) * circ;
+              const offset = circ - (s.start / 100) * circ;
+              return (
+                <circle
+                  key={i}
+                  cx="18" cy="18" r={r}
+                  fill="none"
+                  stroke={s.color}
+                  strokeWidth="4"
+                  strokeDasharray={`${dash} ${circ - dash}`}
+                  strokeDashoffset={offset}
+                  style={{ transform: 'rotate(-90deg)', transformOrigin: '50% 50%', transition: 'stroke-dasharray 1s ease' }}
+                />
+              );
+            })}
+            <circle cx="18" cy="18" r="12" fill="var(--surface-ground)" />
+          </svg>
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+            <span style={{ fontSize: '1.4rem', fontWeight: '900', color: 'var(--text-main)', lineHeight: 1 }}>{total}</span>
+            <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Total</span>
+          </div>
+        </div>
+
+        {/* Legend */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1 }}>
+          {slices.map((s, i) => (
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div style={{ width: 12, height: 12, borderRadius: 3, backgroundColor: s.color, flexShrink: 0 }} />
+              <span style={{ fontSize: '0.9rem', color: 'var(--text-color)', flex: 1 }}>{s.label}</span>
+              <span style={{ fontWeight: '800', fontSize: '1rem', color: 'var(--text-main)' }}>{s.value}</span>
+              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: '700', minWidth: 40, textAlign: 'right' }}>
+                {Math.round(s.pct)}%
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Horizontal stacked bar */}
+        <div style={{ flex: 2, minWidth: 200 }}>
+          <div style={{ fontSize: '0.7rem', fontWeight: '800', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.75rem' }}>
+            Distribution visuelle
+          </div>
+          <div style={{ display: 'flex', height: 28, borderRadius: 8, overflow: 'hidden', gap: 2 }}>
+            {slices.map((s, i) => (
+              <div
+                key={i}
+                style={{ width: `${s.pct}%`, backgroundColor: s.color, transition: 'width 1s ease', borderRadius: i === 0 ? '8px 0 0 8px' : i === slices.length - 1 ? '0 8px 8px 0' : 0 }}
+                title={`${s.label}: ${s.value}`}
+              />
+            ))}
           </div>
         </div>
       </div>

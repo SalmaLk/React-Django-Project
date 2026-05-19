@@ -10,34 +10,48 @@ import {
   Heart,
   Briefcase,
   SlidersHorizontal,
-  Tag,
-  Filter,
+  GraduationCap,
   AlertCircle
 } from 'lucide-react';
 import api from '../services/api';
 
+const EMPTY_FILTERS = {
+  teletravail: '',
+  localisation: '',
+  entreprise__nom: '',
+  duree_semaines: '',
+  departement: '',
+  ordering: '-publie_le'
+};
+
 const Offers = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);
-  const [filters, setFilters] = useState({
-    domaine: '',
-    teletravail: '',
-    localisation: '',
-    entreprise__nom: '',
-    duree_semaines: '',
-    ordering: '-publie_le'
-  });
+  const [draftFilters, setDraftFilters] = useState(EMPTY_FILTERS);
+  const [appliedFilters, setAppliedFilters] = useState(EMPTY_FILTERS);
 
   const queryClient = useQueryClient();
 
+  const { data: departements = [] } = useQuery({
+    queryKey: ['departements'],
+    queryFn: async () => {
+      const res = await api.get('etablissements/departements/');
+      return res.data.results ?? res.data;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+
   const { data: offres = [], isLoading, isError, error } = useQuery({
-    queryKey: ['offres', searchTerm, filters],
+    queryKey: ['offres', searchTerm, appliedFilters],
     queryFn: async () => {
       const params = new URLSearchParams();
       if (searchTerm) params.append('search', searchTerm);
-      if (filters.domaine) params.append('domaine', filters.domaine);
-      if (filters.teletravail) params.append('teletravail', filters.teletravail);
-      if (filters.ordering) params.append('ordering', filters.ordering);
+      if (appliedFilters.teletravail) params.append('teletravail', appliedFilters.teletravail);
+      if (appliedFilters.localisation) params.append('localisation', appliedFilters.localisation);
+      if (appliedFilters.entreprise__nom) params.append('entreprise__nom', appliedFilters.entreprise__nom);
+      if (appliedFilters.duree_semaines) params.append('duree_semaines', appliedFilters.duree_semaines);
+      if (appliedFilters.departement) params.append('departement', appliedFilters.departement);
+      if (appliedFilters.ordering) params.append('ordering', appliedFilters.ordering);
 
       const response = await api.get(`offres/?${params.toString()}`);
       return response.data.results ?? response.data;
@@ -53,8 +67,11 @@ const Offers = () => {
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
-    setFilters(prev => ({ ...prev, [name]: value }));
+    setDraftFilters(prev => ({ ...prev, [name]: value }));
   };
+
+  const activeFilterCount = Object.entries(appliedFilters)
+    .filter(([k, v]) => k !== 'ordering' && v).length;
 
   return (
     <div style={{ padding: '1rem 2rem' }}>
@@ -110,20 +127,20 @@ const Offers = () => {
           >
             <SlidersHorizontal size={20} />
             <span>Filtres</span>
-            {Object.values(filters).filter(v => v && v !== '-publie_le').length > 0 && (
-              <span style={{ 
-                width: '20px', 
-                height: '20px', 
-                borderRadius: '50%', 
-                backgroundColor: showFilters ? '#ffffff' : '#7f56d9', 
-                color: showFilters ? '#7f56d9' : '#ffffff', 
-                fontSize: '0.7rem', 
-                display: 'flex', 
-                alignItems: 'center', 
+            {activeFilterCount > 0 && (
+              <span style={{
+                width: '20px',
+                height: '20px',
+                borderRadius: '50%',
+                backgroundColor: showFilters ? '#ffffff' : '#7f56d9',
+                color: showFilters ? '#7f56d9' : '#ffffff',
+                fontSize: '0.7rem',
+                display: 'flex',
+                alignItems: 'center',
                 justifyContent: 'center',
                 marginLeft: '0.25rem'
               }}>
-                {Object.values(filters).filter(v => v && v !== '-publie_le').length}
+                {activeFilterCount}
               </span>
             )}
           </button>
@@ -139,30 +156,14 @@ const Offers = () => {
           paddingTop: showFilters ? '1.5rem' : '0',
           borderTop: showFilters ? '1px solid #f1f5f9' : 'none'
         }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem' }}>
-            <div style={{ position: 'relative' }}>
-              <Tag size={16} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8', zIndex: 1 }} />
-              <select 
-                name="domaine" 
-                value={filters.domaine} 
-                onChange={handleFilterChange}
-                style={{ width: '100%', padding: '0.85rem 1rem 0.85rem 2.75rem', borderRadius: '14px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', fontWeight: '600', color: '#475467', fontSize: '0.95rem', appearance: 'none', cursor: 'pointer' }}
-              >
-                <option value="">Tous les domaines</option>
-                <option value="Informatique">Informatique</option>
-                <option value="Marketing">Marketing</option>
-                <option value="Finance">Finance</option>
-                <option value="Design">Design</option>
-              </select>
-            </div>
-
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.25rem' }}>
             <div style={{ position: 'relative' }}>
               <MapPin size={16} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
               <input 
                 type="text" 
                 name="localisation"
                 placeholder="Ville / Lieu" 
-                value={filters.localisation || ''}
+                value={draftFilters.localisation}
                 onChange={handleFilterChange}
                 style={{ width: '100%', padding: '0.85rem 1rem 0.85rem 2.75rem', borderRadius: '14px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', fontWeight: '600', color: '#475467', fontSize: '0.95rem' }}
               />
@@ -174,17 +175,32 @@ const Offers = () => {
                 type="text" 
                 name="entreprise__nom"
                 placeholder="Entreprise" 
-                value={filters.entreprise__nom || ''}
+                value={draftFilters.entreprise__nom}
                 onChange={handleFilterChange}
                 style={{ width: '100%', padding: '0.85rem 1rem 0.85rem 2.75rem', borderRadius: '14px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', fontWeight: '600', color: '#475467', fontSize: '0.95rem' }}
               />
             </div>
 
             <div style={{ position: 'relative' }}>
+              <GraduationCap size={16} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8', zIndex: 1 }} />
+              <select
+                name="departement"
+                value={draftFilters.departement}
+                onChange={handleFilterChange}
+                style={{ width: '100%', padding: '0.85rem 1rem 0.85rem 2.75rem', borderRadius: '14px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', fontWeight: '600', color: '#475467', fontSize: '0.95rem', appearance: 'none', cursor: 'pointer' }}
+              >
+                <option value="">Tous les départements</option>
+                {departements.map(d => (
+                  <option key={d.id} value={d.id}>{d.nom}</option>
+                ))}
+              </select>
+            </div>
+
+            <div style={{ position: 'relative' }}>
               <Clock size={16} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8', zIndex: 1 }} />
-              <select 
-                name="duree_semaines" 
-                value={filters.duree_semaines || ''} 
+              <select
+                name="duree_semaines"
+                value={draftFilters.duree_semaines}
                 onChange={handleFilterChange}
                 style={{ width: '100%', padding: '0.85rem 1rem 0.85rem 2.75rem', borderRadius: '14px', border: '1px solid #e2e8f0', backgroundColor: '#ffffff', fontWeight: '600', color: '#475467', fontSize: '0.95rem', appearance: 'none', cursor: 'pointer' }}
               >
@@ -198,17 +214,21 @@ const Offers = () => {
           </div>
           
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1.5rem', gap: '1rem' }}>
-            <button 
+            <button
               style={{ padding: '0.75rem 1.5rem', borderRadius: '12px', color: '#64748b', backgroundColor: '#f1f5f9', border: 'none', fontWeight: '700', cursor: 'pointer', transition: 'all 0.2s ease', fontSize: '0.9rem' }}
               onClick={() => {
                 setSearchTerm('');
-                setFilters({ domaine: '', teletravail: '', ordering: '-publie_le', localisation: '', entreprise__nom: '', duree_semaines: '' });
+                setDraftFilters(EMPTY_FILTERS);
+                setAppliedFilters(EMPTY_FILTERS);
               }}
             >
               Réinitialiser
             </button>
-            <button 
-              onClick={() => setShowFilters(false)}
+            <button
+              onClick={() => {
+                setAppliedFilters(draftFilters);
+                setShowFilters(false);
+              }}
               style={{ padding: '0.75rem 1.5rem', borderRadius: '12px', color: '#ffffff', backgroundColor: '#0f172a', border: 'none', fontWeight: '700', cursor: 'pointer', transition: 'all 0.2s ease', fontSize: '0.9rem' }}
             >
               Appliquer les filtres

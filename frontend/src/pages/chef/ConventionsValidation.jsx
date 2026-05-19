@@ -16,6 +16,7 @@ import {
   FileText
 } from 'lucide-react';
 import api from '../../services/api';
+import SkeletonLoader from '../../components/ui/SkeletonLoader';
 
 const SLABadge = ({ joursRestants }) => {
   if (joursRestants === null || joursRestants === undefined) return null;
@@ -242,7 +243,7 @@ const ConventionsValidation = () => {
     ? conventionsData
     : conventionsData?.results || [];
 
-  if (isLoading) return <div style={{ padding: '5rem', textAlign: 'center', color: 'var(--primary)' }}>Chargement des conventions...</div>;
+  if (isLoading) return <SkeletonLoader variant="table" />;
 
   return (
     <div className="animate-fade-in">
